@@ -6,11 +6,12 @@ from telegram.error import TelegramError
 import schedule
 import time
 import google.generativeai as genai
+import os
 
 # Configuration
-BOT_TOKEN = '8528264035:AAEMRZzaHrR71QD3g3avjlPBOHoQp9eXAUs'
-CHANNEL_ID = '@EnglishVocabulary30Quiz'
-GEMINI_API_KEY = 'AIzaSyBrEcWoIiCOotmt7RxkX4ZSKDa0_bmUCa8'  # Get from https://makersuite.google.com/app/apikey
+BOT_TOKEN = os.environ.get('8528264035:AAEMRZzaHrR71QD3g3avjlPBOHoQp9eXAUs')
+CHANNEL_ID = os.environ.get('@EnglishVocabulary30Quiz')
+GEMINI_API_KEY = os.environ.get('AIzaSyBrEcWoIiCOotmt7RxkX4ZSKDa0_bmUCa8')
 
 # Configure Gemini
 genai.configure(api_key=GEMINI_API_KEY)
